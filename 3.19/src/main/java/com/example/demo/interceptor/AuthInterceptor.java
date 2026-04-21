@@ -23,8 +23,11 @@ public class AuthInterceptor implements HandlerInterceptor {
         // 规则 C：POST /api/users/login → 允许用户登录（新增的放行规则）
         boolean isLogin = "POST".equalsIgnoreCase(method) && "/api/users/login".equals(uri);
 
+        // 规则 D：GET /api/users/{id}/detail → 允许查询用户详情（放行）
+        boolean isGetUserDetail = "GET".equalsIgnoreCase(method) && uri.startsWith("/api/users/") && uri.endsWith("/detail");
+
         // 满足公开操作规则 → 直接放行，无需 Token
-        if (isCreateUser || isGetUser || isLogin) {
+        if (isCreateUser || isGetUser || isLogin || isGetUserDetail) {
             return true;
         }
 
